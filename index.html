@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Error Messages Container -->
+        <div id="errorMessages" class="error-container"></div>
+
+        <header>
+            <h1>📚 Student Library Management System</h1>
+            <p class="subtitle">Manage library members using Array and Stack data structures</p>
+        </header>
+
+        <main>
+            <!-- Add Member Section -->
+            <section class="form-section">
+                <h2>Add New Library Member</h2>
+                <div class="form-group">
+                    <input type="text" id="studentName" placeholder="Member Name" class="input-field">
+                    <input type="number" id="studentID" placeholder="Member ID" class="input-field">
+                    <input type="email" id="studentEmail" placeholder="Email (@domain.com)" class="input-field">
+                    <input type="text" id="studentCourse" placeholder="Department" class="input-field">
+                    <button onclick="app.addStudent()" class="btn btn-primary">Add Member</button>
+                </div>
+            </section>
+
+            <!-- Add Book Section -->
+            <section class="form-section">
+                <h2>Add New Library Book</h2>
+                <div class="form-group">
+                    <input type="text" id="bookTitle" placeholder="Book Title" class="input-field">
+                    <input type="text" id="bookAuthor" placeholder="Author" class="input-field">
+                    <input type="text" id="bookISBN" placeholder="ISBN" class="input-field">
+                    <input type="text" id="bookGenre" placeholder="Genre" class="input-field">
+                    <button onclick="app.addBook()" class="btn btn-primary">Add Book</button>
+                </div>
+            </section>
+
+            <div class="content-wrapper">
+                <!-- Active Members List (Array) -->
+                <section class="data-section">
+                    <h2>Active Library Members (Array Structure)</h2>
+                    <div class="search-section">
+                        <input type="text" id="searchInput" placeholder="Search member by name..." class="input-field search-field">
+                        <button onclick="app.searchStudent()" class="btn btn-secondary">Search</button>
+                        <button onclick="app.showAllStudents()" class="btn btn-info">Show All</button>
+                    </div>
+                    <div id="studentList" class="list-container"></div>
+                    <div class="action-buttons">
+                        <button onclick="app.deleteStudent()" class="btn btn-danger">Delete Member</button>
+                    </div>
+                </section>
+
+                <!-- Available Books List -->
+                <section class="data-section">
+                    <h2>Available Books (Array Structure)</h2>
+                    <div class="search-section">
+                        <input type="text" id="bookSearchInput" placeholder="Search book by title..." class="input-field search-field">
+                        <button onclick="app.searchBook()" class="btn btn-secondary">Search</button>
+                        <button onclick="app.showAllBooks()" class="btn btn-info">Show All</button>
+                    </div>
+                    <div id="bookList" class="list-container"></div>
+                    <div class="action-buttons">
+                        <button onclick="app.borrowBook()" class="btn btn-warning">Borrow Book</button>
+                        <button onclick="app.returnBook()" class="btn btn-success">Return Book</button>
+                        <button onclick="app.deleteBook()" class="btn btn-danger">Delete Book</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="content-wrapper">
+                <!-- Borrowed Books Section -->
+                <section class="data-section">
+                    <h2>Borrowed Books (Linked List Structure)</h2>
+                    <div id="borrowedList" class="list-container"></div>
+                </section>
+
+                <!-- Undo Stack Section -->
+                <section class="data-section">
+                    <h2>Undo History (Stack Structure)</h2>
+                    <div id="undoStack" class="list-container"></div>
+                    <div class="action-buttons">
+                        <button onclick="app.undoLastAction()" class="btn btn-warning">Undo Last Action</button>
+                        <button onclick="app.clearHistory()" class="btn btn-danger">Clear History</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Modern Statistics Section -->
+            <section class="stats-section">
+                <h2>📊 Library System Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3>Total Members</h3>
+                            <p id="totalStudents" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <h3>Total Books</h3>
+                            <p id="totalBooks" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📖</div>
+                        <div class="stat-content">
+                            <h3>Available Books</h3>
+                            <p id="availableBooks" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">↶</div>
+                        <div class="stat-content">
+                            <h3>Undo Operations</h3>
+                            <p id="undoCount" class="stat-value">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- System Messages at Bottom -->
+        <div class="system-messages-container">
+            <section class="console-section">
+                <h2>System Messages</h2>
+                <div id="console" class="console"></div>
+                <button onclick="app.clearConsole()" class="btn btn-secondary">Clear Messages</button>
+            </section>
+        </div>
+
+        <footer>
+            <p>Student Library Management System | Data Structures Implementation (Array, Stack & Linked List)</p>
+        </footer>
+    </div>
+</body>
+</html>
